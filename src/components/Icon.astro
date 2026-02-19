@@ -15,6 +15,7 @@ import readmore from "./icons/readmore.svg?raw";
 import flecha from "./icons/flecha.svg?raw";
 import more from "./icons/more.svg?raw";
 import close from "./icons/close.svg?raw";
+import youtube from "./icons/youtube.svg?raw";
 
 const icons = {
   icono: AR,
@@ -33,9 +34,10 @@ const icons = {
   flecha,
   close,
   more,
+  youtube,
 };
 
-const { href, name, size = "1rem", color = "currentColor" } = Astro.props;
+const { name, size = "1rem", color = "currentColor" } = Astro.props;
 
 const svg = icons[name];
 ---

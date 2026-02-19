@@ -144,26 +144,16 @@ body {
   line-height: 1.6;
 }
 
-.container {
-  max-width: 1100px;
+.container-900 {
+  max-width: var(--max-width-900);
   margin: 0 auto;
-  padding: 4rem 1.5rem;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 /*  CSS del menú (global o módulo) */
-
-
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 2rem;
-  align-items: center;
-  justify-content: space-between;
-
-  li {
-    list-style: none;
-  }
-}
 
 body.menu-open {
   overflow: hidden;

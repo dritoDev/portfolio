@@ -1,64 +1,86 @@
-
-
 <!-- CONTACT -->
-<section id="contact" class="contact container">
-  <h2>Contacto</h2>
-  <p>¿Tienes un proyecto o propuesta? Escríbeme.</p>
+<section id="contact" class="contact">
+  <h2 class="contact-title"><strong>Contact</strong></h2>
 
- <div class="contact-links">
-  <a href="mailto:tuemail@gmail.com" data-platform="email">📧 Email</a>
-  <a href="https://github.com/tuusuario" target="_blank" data-platform="github">🐙 GitHub</a>
-  <a href="https://linkedin.com/in/tuusuario" target="_blank" data-platform="linkedin">💼 LinkedIn</a>
-</div>
-
+  <div class="contact-links">
+    <h3>¿Tienes un proyecto o propuesta? Escríbeme.</h3>
+    <a href="mailto:tuemail@gmail.com" data-platform="email">📧 Email</a>
+    <a
+      href="https://github.com/tuusuario"
+      target="_blank"
+      data-platform="github">🐙 GitHub</a
+    >
+    <a
+      href="https://linkedin.com/in/tuusuario"
+      target="_blank"
+      data-platform="linkedin">💼 LinkedIn</a
+    >
+  </div>
 </section>
 
 <style>
- .contact-links a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  text-decoration: none;
-  color: inherit;
-  transition: color 0.3s ease, transform 0.3s ease;
-}
+  .contact {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    padding: var(--space-8) var(--space-4);
+    align-items: center;
+  }
+  .contact-title {
+    width: 100%;
+    text-align: center;
+    font-size: var(--text-3xl);
+    margin-bottom: var(--space-10);
+  }
+  .contact-links {
+    width: 100%;
+    max-width: var(--max-width-900);
+    text-align: left;
+  }
+  .contact-links a {
+    display: inline-flex;
+    text-decoration: none;
+    color: inherit;
+    transition:
+      color 0.3s ease,
+      transform 0.3s ease;
+  }
 
-/* EMAIL */
-.contact-links a[data-platform="email"]:hover {
-  color: #ea4335;
-}
+  /* EMAIL */
+  .contact-links a[data-platform="email"]:hover {
+    color: #ea4335;
+  }
 
-/* GITHUB */
-.contact-links a[data-platform="github"]:hover {
-  color: #ffffff;
-}
+  /* GITHUB */
+  .contact-links a[data-platform="github"]:hover {
+    color: #ffffff;
+  }
 
-/* LINKEDIN */
-.contact-links a[data-platform="linkedin"]:hover {
-  color: #0a66c2;
-}
+  /* LINKEDIN */
+  .contact-links a[data-platform="linkedin"]:hover {
+    color: #0a66c2;
+  }
 
-/* Movimiento sutil */
-.contact-links a:hover {
-  transform: translateY(-2px);
-}
-.contact-links a {
-  position: relative;
-}
+  /* Movimiento sutil */
+  .contact-links a:hover {
+    transform: translateY(-2px);
+  }
+  .contact-links a {
+    position: relative;
+  }
 
-.contact-links a::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -4px;
-  width: 0;
-  height: 2px;
-  background: currentColor;
-  transition: width 0.3s ease;
-}
+  .contact-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0;
+    height: 2px;
+    background: currentColor;
+    transition: width 0.3s ease;
+  }
 
-.contact-links a:hover::after {
-  width: 100%;
-}
-
+  .contact-links a:hover::after {
+    width: 100%;
+  }
 </style>

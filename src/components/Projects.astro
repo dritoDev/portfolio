@@ -2,12 +2,28 @@
 import { projects } from "../data/projects";
 import ProjectCard from "./ProjectCard.astro";
 ---
-<section id="projects" class="container">
-  <h2>Proyectos</h2>
 
+<section id="projects" class="projects">
+  <h2 class="projects-title"><strong>Experience</strong> </h2>
   <div class="projects-grid">
-    {projects.map((project) => (
-      <ProjectCard {...project} />
-    ))}
+    {projects.map((project) => <ProjectCard {...project} />)}
   </div>
 </section>
+<style>
+  .projects {
+    max-width: var(--max-width-900);
+    margin: 0 auto;
+    padding: var(--space-8) var(--space-4);
+    text-align: center;
+  }
+  .projects-title {
+    text-align: center;
+    font-size: var(--text-3xl);
+    margin-bottom: var(--space-10);
+  }
+  .projects-grid {
+    display: grid;
+    gap: var(--space-6);
+    max-width: var(--max-width-900);
+  }
+</style>

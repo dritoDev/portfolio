@@ -5,10 +5,10 @@ import Icon from "./Icon.astro";
 ---
 
 <header class="header">
-  <div class="icon">
-    <Icon size="30px" name="icono" />
-    <span>Personal</span>
-  </div>
+    <div class="icon">
+      <Icon size="30px" name="icono" />
+      <span>Personal</span>
+    </div>
 
   <nav class="nav-links">
     <ul>
@@ -115,7 +115,6 @@ import Icon from "./Icon.astro";
 
   @media (min-width: 768px) {
     .header {
-      max-width: var(--container-ms);
       margin: 0 auto;
       padding: var(--space-6) var(--space-8);
     }
@@ -180,6 +179,11 @@ import Icon from "./Icon.astro";
     /* Desactivar menu mobile */
     .mobile-menu {
       display: none;
+    }
+  }
+  @media (min-width: 900px){
+    .header {
+      justify-content: space-evenly;
     }
   }
 </style>

@@ -28,42 +28,67 @@ import "../styles/global.css";
       <Icon name="ts" size="34px" />
       <p>TypeScript</p>
     </div>
+
+    <div class="skill-card">
+      <Icon name="git" size="40px" />
+      <p>Git</p>
+    </div>
     
   </div>
 </section>
 
 
 <style>
-  .skills {
-  padding: 4rem 1.5rem;
+/* ==============================
+   SKILLS SECTION
+============================== */
+
+.skills {
+  /* max-width: var(--max-width-900); */
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-4);
   text-align: center;
 }
 
 .skill-title {
-  font-size: 2rem;
-  margin-bottom: 2.5rem;
+  font-size: var(--text-3xl);
+  margin-bottom: var(--space-10);
 }
 
-/* GRID BASE (mobile first) */
+/* ==============================
+   GRID (Mobile First)
+============================== */
+
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr); /* 2 columnas en móvil */
-  gap: 1.5rem;
+  width: 100%;
+  max-width: var(--max-width-900);
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4);
+  /* background-color: aqua; */
 }
 
-/* TARJETA */
+/* ==============================
+   CARD
+============================== */
+
 .skill-card {
-  background: rgba(15, 23, 42, 0.6);
+  background: var(--color-gray-900);
   backdrop-filter: blur(8px);
-  border-radius: 16px;
-  padding: 1.5rem 1rem;
+  border-radius: var(--radius-lg);
+  border: var(--space-1) solid var(--color-gray-600);
+
+  padding: var(--space-6) var(--space-4);
+  gap: var(--space-8);
 
   display: flex;
-  flex-direction: column;
+  width: 100%;
+  flex-direction: column-reverse;
   align-items: center;
-  gap: 0.75rem;
 
-  transition: transform 0.25s ease, background 0.25s ease;
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease;
 }
 
 .skill-card:hover {
@@ -72,66 +97,25 @@ import "../styles/global.css";
 }
 
 .skill-card p {
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   text-transform: capitalize;
 }
 
-  .skills li {
-    transition: color 0.3s ease;
-    list-style: none;
-  }
-  .skills {
-  padding: 4rem 1.5rem;
-  text-align: center;
-}
+/* ==============================
+   DESKTOP (≥ 768px)
+============================== */
 
-.skill-title {
-  font-size: 2rem;
-  margin-bottom: 2.5rem;
-}
-
-/* GRID BASE (mobile first) */
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr); /* 2 columnas en móvil */
-  gap: 1.5rem;
-}
-
-/* TARJETA */
-.skill-card {
-  background: rgba(15, 23, 42, 0.6);
-  backdrop-filter: blur(8px);
-  border-radius: 16px;
-  padding: 1.5rem 1rem;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.75rem;
-
-  transition: transform 0.25s ease, background 0.25s ease;
-}
-
-.skill-card:hover {
-  transform: translateY(-4px);
-  background: rgba(15, 23, 42, 0.8);
-}
-
-.skill-card p {
-  font-size: 0.9rem;
-  text-transform: capitalize;
-}
 @media (min-width: 48rem) {
-  .skills{
+  .skills {
     padding: var(--space-10) var(--space-4);
   }
+
   .skills-grid {
-    grid-template-columns: repeat(auto-fit, minmax(120px, 160px));
+    width: 100%;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 160px));
     justify-content: center;
-    max-width: var(--max-width-900);
     margin: 0 auto;
+    padding: var(--space-8) var(--space-4);
   }
 }
-
-
 </style>
