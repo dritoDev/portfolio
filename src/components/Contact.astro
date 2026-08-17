@@ -1,86 +1,158 @@
-<!-- CONTACT -->
-<section id="contact" class="contact">
-  <h2 class="contact-title"><strong>Contact</strong></h2>
+---
+import { contact } from "../data/contact.js";
 
-  <div class="contact-links">
-    <h3>¿Tienes un proyecto o propuesta? Escríbeme.</h3>
-    <a href="mailto:tuemail@gmail.com" data-platform="email">📧 Email</a>
-    <a
-      href="https://github.com/tuusuario"
-      target="_blank"
-      data-platform="github">🐙 GitHub</a
-    >
-    <a
-      href="https://linkedin.com/in/tuusuario"
-      target="_blank"
-      data-platform="linkedin">💼 LinkedIn</a
-    >
+const emailUrl = `mailto:${contact.email}`;
+---
+
+<section id="contact" class="contact" aria-labelledby="contact-title">
+  <div class="contact-panel">
+    <p class="contact-eyebrow">Contacto</p>
+    <h2 id="contact-title" class="contact-title">¿Tienes un proyecto en mente?</h2>
+    <p class="contact-description">
+      Estoy disponible para colaborar en proyectos web. Cuéntame tu idea y hablemos.
+    </p>
+
+    <a class="contact-email" href={emailUrl}>Escríbeme por email</a>
+
+    <div class="contact-alternatives" aria-label="Otros canales de contacto">
+      <span>También puedes encontrarme en</span>
+      <a
+        href={contact.githubUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Visita mi perfil de GitHub (se abre en una pestaña nueva)"
+      >
+        GitHub
+      </a>
+      <a
+        href={contact.linkedinUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Visita mi perfil de LinkedIn (se abre en una pestaña nueva)"
+      >
+        LinkedIn
+      </a>
+    </div>
   </div>
 </section>
 
 <style>
   .contact {
-    display: flex;
     width: 100%;
-    flex-direction: column;
-    padding: var(--space-8) var(--space-4);
-    align-items: center;
+    padding: var(--space-12) var(--space-4);
   }
-  .contact-title {
-    width: 100%;
-    text-align: center;
-    font-size: var(--text-3xl);
-    margin-bottom: var(--space-10);
-  }
-  .contact-links {
+
+  .contact-panel {
     width: 100%;
     max-width: var(--max-width-900);
-    text-align: left;
+    margin: 0 auto;
+    padding: var(--space-10) var(--space-6);
+    text-align: center;
+    background: var(--color-gray-900);
+    border: 1px solid var(--color-gray-600);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
   }
-  .contact-links a {
+
+  .contact-eyebrow {
+    color: var(--color-primary-400);
+    font-size: var(--text-sm);
+    font-weight: var(--font-semibold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .contact-title {
+    margin-top: var(--space-2);
+    font-size: clamp(var(--text-2xl), 5vw, var(--text-3xl));
+    line-height: 1.2;
+  }
+
+  .contact-description {
+    max-width: 38rem;
+    margin: var(--space-4) auto 0;
+    color: var(--color-gray-200);
+  }
+
+  .contact-email,
+  .contact-alternatives a {
     display: inline-flex;
-    text-decoration: none;
-    color: inherit;
-    transition:
-      color 0.3s ease,
-      transform 0.3s ease;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    border-radius: var(--radius-md);
+    font-weight: var(--font-semibold);
+    transition: background-color var(--transition-fast), color var(--transition-fast),
+      transform var(--transition-fast), box-shadow var(--transition-fast);
   }
 
-  /* EMAIL */
-  .contact-links a[data-platform="email"]:hover {
-    color: #ea4335;
+  .contact-email {
+    width: 100%;
+    margin-top: var(--space-8);
+    padding: var(--space-3) var(--space-6);
+    color: var(--color-black);
+    background: var(--color-primary-400);
+    box-shadow: var(--shadow-md);
   }
 
-  /* GITHUB */
-  .contact-links a[data-platform="github"]:hover {
-    color: #ffffff;
-  }
-
-  /* LINKEDIN */
-  .contact-links a[data-platform="linkedin"]:hover {
-    color: #0a66c2;
-  }
-
-  /* Movimiento sutil */
-  .contact-links a:hover {
+  .contact-email:hover {
+    background: var(--color-white);
     transform: translateY(-2px);
   }
-  .contact-links a {
-    position: relative;
+
+  .contact-email:active,
+  .contact-alternatives a:active {
+    transform: translateY(0);
   }
 
-  .contact-links a::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -4px;
-    width: 0;
-    height: 2px;
-    background: currentColor;
-    transition: width 0.3s ease;
+  .contact-alternatives {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+    margin-top: var(--space-6);
+    color: var(--color-gray-200);
+    font-size: var(--text-sm);
   }
 
-  .contact-links a:hover::after {
-    width: 100%;
+  .contact-alternatives a {
+    padding: var(--space-2) var(--space-3);
+    color: var(--color-white);
+  }
+
+  .contact-alternatives a:hover {
+    color: var(--color-primary-400);
+    background: rgba(56, 189, 248, 0.12);
+  }
+
+  .contact-email:focus-visible,
+  .contact-alternatives a:focus-visible {
+    outline: 3px solid var(--color-primary-400);
+    outline-offset: 3px;
+  }
+
+  @media (min-width: 48rem) {
+    .contact-panel {
+      padding: var(--space-12) var(--space-16);
+    }
+
+    .contact-email {
+      width: auto;
+      min-width: 15rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .contact-email,
+    .contact-alternatives a {
+      transition: none;
+    }
+
+    .contact-email:hover,
+    .contact-email:active,
+    .contact-alternatives a:active {
+      transform: none;
+    }
   }
 </style>
