@@ -1,6 +1,9 @@
 ---
 import "../styles/global.css";
 import Icon from "./Icon.astro";
+import { site, socialLinks } from "../data/site.js";
+
+const heroSocialLinks = socialLinks.filter((social) => social.showInHero);
 ---
 
 <!-- HERO -->
@@ -10,28 +13,25 @@ import Icon from "./Icon.astro";
   </div>
   <div class="hero-content">
     <h1 class="hero-title">
-      Hello, I`am <span>Pedro Rosa</span><br /> Frontend <strong
-        class="outlined">Developer</strong
-      ><br />
-      Based in <strong>Rep. Dominican</strong>
+      <span>{site.name}</span><br /> {site.role}
     </h1>
     <p class="description">
-      Desarrollo interfaces web modernas, accesibles y responsivas usando HTML,
-      CSS y JavaScript.
+      Construyo experiencias web modernas que convierten ideas en productos reales.
     </p>
     <div class="hero__social">
-      <a href="#" class="social-link" aria-label="Facebook">
-        <Icon name="facebook" size="36px" />
-      </a>
-      <a href="#" class="social-link" aria-label="Reddit">
-        <Icon name="reddit" size="36px" />
-      </a>
-      <a href="#" class="social-link" aria-label="Twitter">
-        <Icon name="twitter" size="36px" />
-      </a>
-      <a href="#" class="social-link" aria-label="Discord">
-        <Icon name="discord" size="36px" />
-      </a>
+      {
+        heroSocialLinks.map((social) => (
+          <a
+            href={social.url}
+            class="social-link"
+            aria-label={`Visita ${social.label} (se abre en una pestaña nueva)`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Icon name={social.icon} size="36px" />
+          </a>
+        ))
+      }
     </div>
   </div>
 </section>

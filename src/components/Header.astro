@@ -2,6 +2,7 @@
 import MobileMenu from "./MobileMenu.astro";
 import "../styles/global.css";
 import Icon from "./Icon.astro";
+import { navigation, site } from "../data/site.js";
 ---
 
 <header class="header">
@@ -12,20 +13,33 @@ import Icon from "./Icon.astro";
 
   <nav class="nav-links">
     <ul>
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="">Proyects</a></li>
-      <li><a href="#contact">Contact</a></li>
+      {
+        navigation.map((link) => (
+          <li>
+            {link.available ? (
+              <a href={link.href}>{link.label}</a>
+            ) : (
+              <span class="nav-link--unavailable" role="link" aria-disabled="true">{link.label}</span>
+            )}
+          </li>
+        ))
+      }
     </ul>
   </nav>
 
-  <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">
+  <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-controls="mobile-menu" aria-expanded="false">
     <span></span>
     <span></span>
     <span></span>
   </button>
   <div class="button-cta">
-    <button type="button"> Resumen </button>
+    {
+      site.resumeUrl ? (
+        <a href={site.resumeUrl}>Resumen</a>
+      ) : (
+        <span class="resume-unavailable" role="link" aria-disabled="true">Resumen</span>
+      )
+    }
   </div>
 </header>
 <MobileMenu />
@@ -98,6 +112,18 @@ import Icon from "./Icon.astro";
     transform: rotate(-45deg) translateY(-8px);
   }
 
+  .nav-toggle:focus-visible,
+  .nav-link--unavailable:focus-visible {
+    outline: 2px solid var(--color-primary-400);
+    outline-offset: 4px;
+  }
+
+  .nav-link--unavailable,
+  .resume-unavailable {
+    cursor: not-allowed;
+    opacity: 0.65;
+  }
+
   @keyframes fadeInRight {
     from {
       opacity: 0;
@@ -135,7 +161,11 @@ import Icon from "./Icon.astro";
       justify-content: center; /* o flex-start si lo quieres alineado a la izquierda */
     }
 
-    .button-cta button {
+    .button-cta a,
+    .resume-unavailable {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       padding: var(--space-2);
       font-size: 1rem;
       font-weight: var(--font-semibold);
@@ -154,19 +184,19 @@ import Icon from "./Icon.astro";
     }
 
     /* Hover */
-    .button-cta button:hover {
+    .button-cta a:hover {
       transform: translateY(-3px);
       box-shadow: 0 10px 25px rgba(56, 189, 248, 0.3);
     }
 
     /* Active */
-    .button-cta button:active {
+    .button-cta a:active {
       transform: translateY(0);
       box-shadow: 0 4px 10px rgba(56, 189, 248, 0.2);
     }
 
     /* Focus accesibilidad */
-    .button-cta button:focus-visible {
+    .button-cta a:focus-visible {
       outline: 2px solid #38bdf8;
       outline-offset: 4px;
     }

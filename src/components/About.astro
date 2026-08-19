@@ -1,0 +1,101 @@
+---
+import { site } from "../data/site.js";
+---
+
+<section id="about" class="about" aria-labelledby="about-title">
+  <h2 id="about-title" class="about-title">Sobre mí</h2>
+  <p class="about-lead">{site.about.lead}</p>
+  <p class="about-description">{site.about.description}</p>
+
+  <div class="about-actions">
+    <a class="about-action about-action-primary" href="#projects">Ver proyectos</a>
+    <a class="about-action about-action-secondary" href="#contact">Hablemos</a>
+  </div>
+</section>
+
+<style>
+  .about {
+    max-width: var(--max-width-900);
+    margin: 0 auto;
+    padding: var(--space-8) var(--space-4);
+    text-align: center;
+  }
+
+  .about-title {
+    font-size: var(--text-3xl);
+    margin-bottom: var(--space-4);
+  }
+
+  .about-lead,
+  .about-description {
+    max-width: 42rem;
+    margin: 0 auto;
+  }
+
+  .about-lead {
+    font-size: var(--text-xl);
+    font-weight: var(--font-semibold);
+  }
+
+  .about-description {
+    margin-top: var(--space-4);
+  }
+
+  .about-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+
+  .about-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-md);
+    font-weight: var(--font-semibold);
+    transition: background-color var(--transition-fast), color var(--transition-fast),
+      transform var(--transition-fast), box-shadow var(--transition-fast);
+  }
+
+  .about-action-primary {
+    color: var(--color-black);
+    background: var(--color-primary-400);
+  }
+
+  .about-action-secondary {
+    color: var(--color-white);
+    border: 1px solid var(--color-primary-400);
+  }
+
+  .about-action:hover {
+    transform: translateY(-2px);
+  }
+
+  .about-action-primary:hover {
+    background: var(--color-white);
+  }
+
+  .about-action-secondary:hover {
+    color: var(--color-primary-400);
+    background: rgba(56, 189, 248, 0.12);
+  }
+
+  .about-action:focus-visible {
+    outline: 3px solid var(--color-primary-400);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .about-action {
+      transition: none;
+    }
+
+    .about-action:hover {
+      transform: none;
+    }
+  }
+</style>

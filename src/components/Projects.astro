@@ -1,12 +1,22 @@
 ---
 import { projects } from "../data/projects";
 import ProjectCard from "./ProjectCard.astro";
+
+const featuredProject = projects.find((project) => project.featured);
+const secondaryProjects = projects.filter((project) => !project.featured);
 ---
 
-<section id="projects" class="projects">
-  <h2 class="projects-title"><strong>Experience</strong> </h2>
+<section id="projects" class="projects" aria-labelledby="projects-title">
+  <h2 id="projects-title" class="projects-title"><strong>Proyectos</strong></h2>
+
+  {featuredProject && (
+    <div class="projects-featured">
+      <ProjectCard {...featuredProject} />
+    </div>
+  )}
+
   <div class="projects-grid">
-    {projects.map((project) => <ProjectCard {...project} />)}
+    {secondaryProjects.map((project) => <ProjectCard {...project} />)}
   </div>
 </section>
 <style>
@@ -21,9 +31,20 @@ import ProjectCard from "./ProjectCard.astro";
     font-size: var(--text-3xl);
     margin-bottom: var(--space-10);
   }
+
+  .projects-featured {
+    margin-bottom: var(--space-6);
+  }
+
   .projects-grid {
     display: grid;
     gap: var(--space-6);
     max-width: var(--max-width-900);
+  }
+
+  @media (min-width: 768px) {
+    .projects-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 </style>

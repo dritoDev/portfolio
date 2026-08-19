@@ -1,33 +1,28 @@
 ---
 import "../styles/global.css";
 import Icon from "./Icon.astro";
-const links = [
-  { href: "#skills", label: "Skills" },
-  { href: "#projects", label: "Proyectos" },
-  { href: "#about", label: "About" },
-  { href: "#contact", label: "Contact" },
-];
+import { navigation } from "../data/site.js";
 ---
 
 <div id="menu-overlay" class="menu-overlay"></div>
 
-<nav id="mobile-menu" class="mobile-menu" aria-hidden="true">
+<nav id="mobile-menu" class="mobile-menu" aria-hidden="true" inert>
   <a href="#home" class="icono-overlay">
     <Icon name="icono" size="2rem" color="white"/>
   </a>
   <h3>Menu</h3>
   <ul class="nav-links">
     {
-      links.map((link) => (
+      navigation.map((link) => (
         <li>
-          <div>
-            <a class="link" href={link.href}>{link.label}</a>
-          </div>
-          <div>
+          {link.available ? (
             <a class="link" href={link.href}>
+              <span>{link.label}</span>
               <Icon name="flecha" size="1.5rem" />
             </a>
-          </div> 
+          ) : (
+            <span class="link link--unavailable" role="link" aria-disabled="true">{link.label}</span>
+          )}
         </li>
       ))
     }
@@ -96,7 +91,7 @@ const links = [
     display: var(--display-flex);
     align-items: center;
     justify-content: space-between;
-    max-width: var(--container-ms);
+    max-width: var(--container-sm);
   }
 
   .mobile-menu .link {
@@ -106,83 +101,20 @@ const links = [
     color: var(--color-white);
     text-decoration: none;
     align-items: center;
-    text-shadow: var(--text-shadow-ms);
+    justify-content: space-between;
+    text-shadow: var(--shadow-sm);
     transition: all var(--transition-base);
     &:hover {
       color: var( --color-primary-400);
-      text-shadow: var(--text-shadow-lg);
+      text-shadow: var(--shadow-lg);
     }
+  }
+  .link:focus-visible {
+    outline: 2px solid var(--color-primary-400);
+    outline-offset: 4px;
+  }
+  .link--unavailable {
+    cursor: not-allowed;
+    opacity: 0.65;
   }
 </style>
-
-<script is:inline>
-  const toggle = document.querySelector(".nav-toggle");
-  const menu = document.querySelector("#mobile-menu");
-  const overlay = document.querySelector("#menu-overlay");
-  const body = document.body;
-
-  let focusableElements = [];
-  let firstFocusableElement;
-  let lastFocusableElement;
-
-  function setFocusTrap() {
-    focusableElements = menu.querySelectorAll(
-      'a, button, [tabindex]:not([tabindex="-1"])',
-    );
-    firstFocusableElement = focusableElements[0];
-    lastFocusableElement = focusableElements[focusableElements.length - 1];
-    firstFocusableElement.focus();
-  }
-
-  function handleFocusTrap(e) {
-    if (e.key !== "Tab") return;
-
-    if (e.shiftKey && document.activeElement === firstFocusableElement) {
-      e.preventDefault();
-      lastFocusableElement.focus();
-    } else if (!e.shiftKey && document.activeElement === lastFocusableElement) {
-      e.preventDefault();
-      firstFocusableElement.focus();
-    }
-  }
-
-  function openMenu() {
-    menu.classList.add("active");
-    overlay.classList.add("active");
-    toggle.classList.add("active");
-    toggle.setAttribute("aria-expanded", "true");
-    menu.setAttribute("aria-hidden", "false");
-    body.classList.add("menu-open");
-
-    setFocusTrap();
-    document.addEventListener("keydown", handleFocusTrap);
-  }
-
-  function closeMenu() {
-    menu.classList.remove("active");
-    overlay.classList.remove("active");
-    toggle.classList.remove("active");
-    toggle.setAttribute("aria-expanded", "false");
-    menu.setAttribute("aria-hidden", "true");
-    body.classList.remove("menu-open");
-
-    document.removeEventListener("keydown", handleFocusTrap);
-    toggle.focus();
-  }
-
-  toggle.addEventListener("click", () => {
-    menu.classList.contains("active") ? closeMenu() : openMenu();
-  });
-
-  overlay.addEventListener("click", closeMenu);
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && menu.classList.contains("active")) {
-      closeMenu();
-    }
-  });
-
-  menu.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", closeMenu);
-  });
-</script>

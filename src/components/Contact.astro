@@ -1,7 +1,7 @@
 ---
-import { contact } from "../data/contact.js";
+import { site, socialLinks } from "../data/site.js";
 
-const emailUrl = `mailto:${contact.email}`;
+const emailUrl = `mailto:${site.email}`;
 ---
 
 <section id="contact" class="contact" aria-labelledby="contact-title">
@@ -9,29 +9,25 @@ const emailUrl = `mailto:${contact.email}`;
     <p class="contact-eyebrow">Contacto</p>
     <h2 id="contact-title" class="contact-title">¿Tienes un proyecto en mente?</h2>
     <p class="contact-description">
-      Estoy disponible para colaborar en proyectos web. Cuéntame tu idea y hablemos.
+      Disponible para colaboraciones freelance y oportunidades laborales como Frontend Developer.
     </p>
 
     <a class="contact-email" href={emailUrl}>Escríbeme por email</a>
 
     <div class="contact-alternatives" aria-label="Otros canales de contacto">
       <span>También puedes encontrarme en</span>
-      <a
-        href={contact.githubUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Visita mi perfil de GitHub (se abre en una pestaña nueva)"
-      >
-        GitHub
-      </a>
-      <a
-        href={contact.linkedinUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Visita mi perfil de LinkedIn (se abre en una pestaña nueva)"
-      >
-        LinkedIn
-      </a>
+      {
+        socialLinks.map((social) => (
+          <a
+            href={social.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Visita mi perfil de ${social.label} (se abre en una pestaña nueva)`}
+          >
+            {social.label}
+          </a>
+        ))
+      }
     </div>
   </div>
 </section>

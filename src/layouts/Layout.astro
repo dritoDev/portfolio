@@ -1,6 +1,7 @@
 ---
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import { site } from "../data/site.js";
 import "../styles/global.css";
 ---
 
@@ -9,11 +10,11 @@ import "../styles/global.css";
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Alejandro Rosa | Frontend Developer</title>
-		<meta name="description" content="Portafolio de Alejandro Rosa, Frontend Developer especializado en Astro, HTML, CSS y JavaScript." />
-		<meta name="author" content="Alejandro Rosa" />
-		<link rel="canonical" href="https://portfolio.pedrorosa.dev" />
-		<script src="/src/scripts/nav.js" defer></script>
+		<title>{site.name} | {site.role}</title>
+		<meta name="description" content={`Portafolio de ${site.name}, ${site.role} especializado en Astro, HTML, CSS y JavaScript.`} />
+		<meta name="author" content={site.name} />
+		<link rel="canonical" href={`https://${site.domain}`} />
+		<script src="../scripts/nav.js"></script>
 	</head>
 
 	<body>

@@ -1,16 +1,42 @@
 ---
-import Icon from "./Icon.astro";
-const { title, description, image, period } = Astro.props;
+const { title, description, technologies, image, demoUrl, githubUrl, featured } = Astro.props;
+
+const imageSource = typeof image === "string" ? image : image?.src;
+const imageAlt = typeof image === "object" && image?.alt
+  ? image.alt
+  : `Vista previa de ${title}`;
 ---
 
-<article class="project-card">
-  <div class="icono">
-    <Icon name={image} size="2rem" color="white" />
-  </div>
+<article class:list={["project-card", { featured }]}>
+  {featured && <p class="project-label">Proyecto destacado</p>}
+
+  {imageSource && <img class="project-image" src={imageSource} alt={imageAlt} />}
 
   <h3 class="title">{title}</h3>
-  <p class="period">{period}</p>
   <p class="description">{description}</p>
+  <ul class="technologies" aria-label={`Tecnologías de ${title}`}>
+    {technologies.map((technology) => <li>{technology}</li>)}
+  </ul>
+  <div class="project-links">
+    <a
+      href={demoUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Ver demo de ${title} (se abre en una pestaña nueva)`}
+    >
+      Ver demo
+    </a>
+    {githubUrl && (
+      <a
+        href={githubUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Ver código de ${title} en GitHub (se abre en una pestaña nueva)`}
+      >
+        Ver código
+      </a>
+    )}
+  </div>
 </article>
 
 
@@ -18,13 +44,8 @@ const { title, description, image, period } = Astro.props;
   .project-card {
   display: grid;
 
-  grid-template-columns: 2rem 1fr;
-  gap: var(--space-2);
-
-  grid-template-areas:
-    "icono title"
-    "period period"
-    "description description";
+  gap: var(--space-3);
+  height: 100%;
 
   text-align: left;
   background-color: var(--color-gray-900);
@@ -34,41 +55,79 @@ const { title, description, image, period } = Astro.props;
   box-shadow: var(--shadow-lg);
 }
 
-/* ASIGNAR AREA AL HIJO DIRECTO */
-.icono {
-  grid-area: icono;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.project-card.featured {
+  padding: var(--space-6);
+  border-color: var(--color-primary-400);
 }
 
-/* ELEMENTOS */
+.project-label {
+  color: var(--color-primary-400);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 .title {
-  grid-area: title;
   padding: var(--space-2);
   font-size: var(--text-base);
 }
 
-.period {
-  grid-area: period;
-  font-size: var(--text-sm);
-  color: var(--color-gray-400);
+.featured .title {
+  font-size: var(--text-2xl);
 }
 
 .description {
-  grid-area: description;
   font-size: var(--text-base);
+}
+
+.technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+}
+
+.technologies li {
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-gray-600);
+  border-radius: var(--radius-sm);
+  color: var(--color-gray-200);
+  font-size: var(--text-xs);
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: auto;
+}
+
+.project-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  color: var(--color-primary-400);
+  font-weight: var(--font-semibold);
+  border: 1px solid var(--color-primary-400);
+  border-radius: var(--radius-md);
+}
+
+.project-links a:focus-visible {
+  outline: 2px solid var(--color-primary-400);
+  outline-offset: 3px;
+}
+
+.project-image {
+  width: 100%;
+  border-radius: var(--radius-md);
 }
 
 /* DESKTOP */
 @media (min-width: 768px) {
-  .project-card {
-    grid-template-columns: 2rem 1fr auto;
-
-    grid-template-areas:
-      "icono title period"
-      "description description description";
+  .project-card.featured {
+    padding: var(--space-8);
   }
 }
 

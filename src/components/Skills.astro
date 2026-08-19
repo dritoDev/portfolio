@@ -1,5 +1,5 @@
 ---
-import Icon from "./Icon.astro";
+import { skillGroups } from "../data/skills.js";
 import "../styles/global.css";
 ---
 
@@ -7,34 +7,20 @@ import "../styles/global.css";
 <section id="skills" class="skills">
   <h2 class="skill-title"><strong>Skills</strong></h2>
 
-  <div class="skills-grid">
-
-    <div class="skill-card">
-      <Icon name="js" size="32px" />
-      <p>JavaScript</p>
-    </div>
-
-    <div class="skill-card">
-      <Icon name="node" size="34px" />
-      <p>Node.js</p>
-    </div>
-
-    <div class="skill-card">
-      <Icon name="next" size="36px" />
-      <p>Next.js</p>
-    </div>
-
-    <div class="skill-card">
-      <Icon name="ts" size="34px" />
-      <p>TypeScript</p>
-    </div>
-
-    <div class="skill-card">
-      <Icon name="git" size="40px" />
-      <p>Git</p>
-    </div>
-    
-  </div>
+  {
+    skillGroups.map((group) => (
+      <section class="skill-group" aria-labelledby={group.title.replaceAll(" ", "-").toLowerCase()}>
+        <h3 id={group.title.replaceAll(" ", "-").toLowerCase()}>{group.title}</h3>
+        <div class="skills-grid">
+          {group.skills.map((skill) => (
+            <div class="skill-card">
+              <p>{skill}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    ))
+  }
 </section>
 
 
@@ -53,6 +39,15 @@ import "../styles/global.css";
 .skill-title {
   font-size: var(--text-3xl);
   margin-bottom: var(--space-10);
+}
+
+.skill-group + .skill-group {
+  margin-top: var(--space-8);
+}
+
+.skill-group h3 {
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-4);
 }
 
 /* ==============================
@@ -83,7 +78,7 @@ import "../styles/global.css";
 
   display: flex;
   width: 100%;
-  flex-direction: column-reverse;
+  justify-content: center;
   align-items: center;
 
   transition:
